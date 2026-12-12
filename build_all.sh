@@ -67,20 +67,20 @@ fi
 
 # 4. Compile Java sources (PreLaunch entrypoint + Android compatibility mixins)
 echo ">>> Compiling Java sources (FlashToch PreLaunch & Mixins)..."
-FABRIC_LOADER_JAR=$(find /data/data/com.termux/files/home/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/ -name "fabric-loader-*.jar" | head -n 1)
-MIXIN_JAR=$(find /data/data/com.termux/files/home/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/ -name "sponge-mixin-*.jar" | head -n 1)
-OPENAL_JAR=$(find /data/data/com.termux/files/home/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/ -name "lwjgl-openal-*.jar" | grep -v "natives" | head -n 1)
+FABRIC_LOADER_JAR=$(find /data/data/com.termux/files/home/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/ -name "fabric-loader-*.jar" | sort -V | tail -n 1)
+MIXIN_JAR=$(find /data/data/com.termux/files/home/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/ -name "sponge-mixin-*.jar" | sort -V | tail -n 1)
+OPENAL_JAR=$(find /data/data/com.termux/files/home/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/ -name "lwjgl-openal-*.jar" | grep -v "natives" | grep -v "mojang" | sort -V | tail -n 1)
 
 rm -rf flashtoch-addon/build/classes flashtoch-addon/build/jar
 mkdir -p flashtoch-addon/build/classes flashtoch-addon/build/jar
 
-javac --release 17 \
+javac --release 21 \
     -cp "$FABRIC_LOADER_JAR:$MIXIN_JAR:$OPENAL_JAR:flashtoch-addon/lib/*" \
     -d flashtoch-addon/build/classes \
     $(find flashtoch-addon/src/main/java -name "*.java")
 
 # 5. Assemble All-in-One JAR
-echo ">>> Packaging All-in-One flashbacktouch-1.0.0.jar (Dear ImGui + FFmpeg)..."
+echo ">>> Packaging All-in-One flashbacktouch-1.1.0.jar (Dear ImGui + FFmpeg)..."
 rm -rf flashtoch-addon/build/jar/*
 
 # Auto-detect icon.png if present in root
@@ -99,12 +99,12 @@ if [ -f "dist/flashtoch-ffmpeg-1.0.0.jar" ]; then
 fi
 
 mkdir -p dist
-jar cf dist/flashbacktouch-1.0.0.jar -C flashtoch-addon/build/jar .
-cp dist/flashbacktouch-1.0.0.jar dist/flashtoch-1.0.0.jar
+jar cf dist/flashbacktouch-1.1.0.jar -C flashtoch-addon/build/jar .
+cp dist/flashbacktouch-1.1.0.jar dist/flashtoch-1.1.0.jar
 rm -rf flashtoch-addon/build
 
 echo "=========================================================="
 echo ">>> BUILD COMPLETE!"
-echo "Deliverable: dist/flashbacktouch-1.0.0.jar ($(du -h dist/flashbacktouch-1.0.0.jar | cut -f1))"
-echo "Location:    $SCRIPT_DIR/dist/flashbacktouch-1.0.0.jar"
+echo "Deliverable: dist/flashbacktouch-1.1.0.jar ($(du -h dist/flashbacktouch-1.1.0.jar | cut -f1))"
+echo "Location:    $SCRIPT_DIR/dist/flashbacktouch-1.1.0.jar"
 echo "=========================================================="

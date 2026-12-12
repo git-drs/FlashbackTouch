@@ -20,12 +20,12 @@
 
 ## Installation
 
-1. Grab **[`flashbacktouch-1.0.0.jar`](dist/flashbacktouch-1.0.0.jar)** from the `dist/` folder.
-2. Place both **Flashback** and **`flashbacktouch-1.0.0.jar`** into your launcher's `mods` folder:
+1. Grab **[`flashbacktouch-1.1.0.jar`](dist/flashbacktouch-1.1.0.jar)** from the `dist/` folder.
+2. Place both **Flashback** and **`flashbacktouch-1.1.0.jar`** into your launcher's `mods` folder:
    ```
    .minecraft/mods/
    ├── flashback-<version>.jar
-   └── flashbacktouch-1.0.0.jar
+   └── flashbacktouch-1.1.0.jar
    ```
 3. Launch Minecraft with Fabric Loader in PojavLauncher or ZalithLauncher.
 
@@ -56,7 +56,7 @@ FlashbackTouch/
 ├── build_so.sh                    # C++ compilation delegator for libimgui-moulberry90-java64.so
 │
 ├── dist/                          # Production deliverables
-│   ├── flashbacktouch-1.0.0.jar   # All-in-One Fabric companion mod (Dear ImGui + FFmpeg)
+│   ├── flashbacktouch-1.1.0.jar   # All-in-One Fabric companion mod (Dear ImGui + FFmpeg)
 │   ├── libimgui-moulberry90-java64.so # Standalone ARM64 Dear ImGui shared library
 │   ├── libc++_flashtoch.so        # Collision-free C++ runtime
 │   └── flashtoch-ffmpeg-1.0.0.jar # Standalone modular FFmpeg addon
@@ -95,7 +95,7 @@ Flashback Touch uses a clean, two-repository architecture:
 1. **[`FlashbackTouch`](https://github.com/git-drs/FlashbackTouch)** (This Repository):
    - The main Fabric companion mod with pre-launch extraction logic and runtime compatibility Mixins.
    - Includes `scripts/package_ffmpeg.sh` to package official Bionic FFmpeg binaries.
-   - Orchestrates the full build process and produces the final `flashbacktouch-1.0.0.jar`.
+   - Orchestrates the full build process and produces the final `flashbacktouch-1.1.0.jar`.
 2. **[`imgui-android`](https://github.com/git-drs/imgui-android)**:
    - Standalone C++ ARM64 Android NDK port of Dear ImGui with `imgui.moulberry90` JNI relocation.
    - Compiles `libimgui-moulberry90-java64.so` and `libc++_flashtoch.so`.
