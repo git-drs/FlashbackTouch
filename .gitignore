@@ -18,3 +18,10 @@ scratch/
 *.iml
 .DS_Store
 *.log
+
+# Third-party jars we may NOT redistribute (Flashback: "do not redistribute";
+# Mojang/Minecraft classes). Users supply their own copies in flashtoch-addon/lib/
+flashtoch-addon/lib/flashback*.jar
+flashtoch-addon/lib/*stub*.jar
+flashtoch-addon/lib/renderpearl*.jar
+flashtoch-addon/lib/minecraft*.jar

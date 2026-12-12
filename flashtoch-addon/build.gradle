@@ -27,8 +27,9 @@ dependencies {
     compileOnly 'org.lwjgl:lwjgl-openal:3.3.3'
     compileOnly files('lib/javacpp-1.5.14.jar')
     compileOnly files('lib/ffmpeg-8.1.2-1.5.14.jar')
-    compileOnly files('lib/flashback-stub.jar')
-    compileOnly files('lib/renderpearl-stub.jar')
+    // Flashback / Minecraft jars are NOT included in this repo (not redistributable).
+    // Put your own copies in lib/ - see lib/README.md. They are compile-only and never bundled.
+    compileOnly fileTree(dir: 'lib', include: ['flashback*.jar', 'renderpearl*.jar', 'minecraft*.jar'])
 }
 
 tasks.withType(JavaCompile).configureEach {

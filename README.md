@@ -109,7 +109,12 @@ Flashback Touch uses a clean, two-repository architecture:
 - `openjdk-21` or `openjdk-17`
 - `patchelf`
 
-### 2. Auto-Clone & Build
+### 2. Provide Flashback (not included)
+Flashback and Mojang classes are not redistributable, so they are **not** in this repo.
+Put your own `flashback-<version>.jar` (and the Mojang renderpearl classes, if needed) into
+`flashtoch-addon/lib/`. See [`flashtoch-addon/lib/README.md`](flashtoch-addon/lib/README.md).
+
+### 3. Auto-Clone & Build
 To automatically clone the `imgui-android` companion repository, package Bionic FFmpeg, and build the final mod:
 ```bash
 # Optional: Set your GitHub username/org (default: git-drs)
@@ -134,6 +139,6 @@ This project stands on the shoulders of incredible open-source projects:
 - **Flashback Touch Mod**: [MIT License](LICENSE) (Maintained by [@git-drs](https://github.com/git-drs)).
 - **Flashback**: Created by Moulberry ([Official Modrinth Page](https://modrinth.com/mod/flashback)). Flashback Touch is an independent third-party companion and does not redistribute Flashback.
 - **Dear ImGui**: Created by Omar Cornut ([ocornut/imgui](https://github.com/ocornut/imgui)) — [MIT License](https://github.com/ocornut/imgui/blob/master/LICENSE.txt).
-- **imgui-java**: JNI bindings created by SpaiR ([SpaiR/imgui-java](https://github.com/SpaiR/imgui-java)) — [Apache License 2.0](https://github.com/SpaiR/imgui-java/blob/master/LICENSE).
-- **FFmpeg**: Licensed under the [GNU LGPL v2.1+](https://ffmpeg.org/legal.html). Upstream source code is available at [ffmpeg.org](https://ffmpeg.org/) and [github.com/FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg).
+- **imgui-java**: JNI bindings created by SpaiR ([SpaiR/imgui-java](https://github.com/SpaiR/imgui-java)) — [MIT License](https://github.com/SpaiR/imgui-java/blob/master/LICENSE).
+- **FFmpeg**: Licensed under the [GNU LGPL v3 or later](https://ffmpeg.org/legal.html) (built with `--enable-version3`, without `--enable-gpl`). Source for the shipped version: https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz and [Bytedeco build scripts](https://github.com/bytedeco/javacpp-presets/tree/master/ffmpeg). The FFmpeg libraries are shipped as separate shared libraries and may be replaced by the user.
 - **JavaCPP & FFmpeg Presets**: Created by Samuel Audet & Bytedeco ([bytedeco/javacpp](https://github.com/bytedeco/javacpp) and [bytedeco/javacpp-presets](https://github.com/bytedeco/javacpp-presets)) — [Apache License 2.0](https://github.com/bytedeco/javacpp/blob/master/LICENSE.txt).

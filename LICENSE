@@ -1,28 +1,75 @@
-FlashToch is an open-source project combining multiple components:
+FlashToch is an open-source project combining multiple components.
+Each component is licensed under its own terms, listed below.
+Full texts of the third-party licenses are in the "licenses/" folder.
 
-1. FlashToch Companion Addon Code:
+===============================================================================
+1. FlashToch Companion Addon Code
+===============================================================================
+
+MIT License
+
+Copyright (c) 2026 FlashToch Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===============================================================================
+THIRD-PARTY COMPONENTS
+===============================================================================
+
+2. Dear ImGui (https://github.com/ocornut/imgui)
    Licensed under the MIT License.
-   Copyright (c) 2026 FlashToch Contributors.
+   Copyright (c) 2014-2026 Omar Cornut
+   (same MIT terms and disclaimer as above)
 
-   Permission is hereby granted, free of charge, to any person obtaining a copy
-   of this software and associated documentation files (the "Software"), to deal
-   in the Software without restriction, including without limitation the rights
-   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-   copies of the Software, and to permit persons to whom the Software is
-   furnished to do so, subject to the following conditions:
-
-   The above copyright notice and this permission notice shall be included in all
-   copies or substantial portions of the Software.
-
-2. Dear ImGui (ocornut/imgui):
+3. imgui-java (https://github.com/SpaiR/imgui-java), including the fork
+   used by Flashback (https://github.com/Moulberry/imgui-java)
    Licensed under the MIT License.
-   Copyright (c) 2014-2026 Omar Cornut.
+   Copyright (c) 2019-present, Ilya "SpaiR" Prymshyts
+   (same MIT terms and disclaimer as above)
 
-3. imgui-java (SpaiR/imgui-java):
-   Licensed under the Apache License, Version 2.0.
-   Copyright 2019-2026 SpaiR.
+4. JavaCPP and JavaCPP Presets for FFmpeg (https://github.com/bytedeco)
+   Licensed under the Apache License, Version 2.0
+   (dual-licensed; the Apache 2.0 option is used).
+   Copyright (C) Samuel Audet and contributors.
+   Full text: licenses/Apache-2.0.txt
 
-4. FFmpeg (bytedeco / ffmpeg.org):
-   Licensed under the GNU Lesser General Public License (LGPL), version 2.1 or later.
+5. FFmpeg (https://ffmpeg.org)
+   Licensed under the GNU Lesser General Public License (LGPL),
+   version 3 or later. The binaries included are built WITHOUT --enable-gpl
+   and WITHOUT --enable-nonfree.
    FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
-   Source code for FFmpeg can be obtained from https://ffmpeg.org/.
+
+   Source code: https://ffmpeg.org/releases/ffmpeg-8.1.2.tar.xz
+   Bytedeco build scripts and patches:
+   https://github.com/bytedeco/javacpp-presets/tree/master/ffmpeg
+
+   The FFmpeg libraries are distributed as separate shared libraries
+   (libavcodec, libavutil, etc.) and may be replaced by the user with
+   a modified or different build of the same libraries.
+   Full texts: licenses/LGPL-3.0.txt and licenses/GPL-3.0.txt
+
+===============================================================================
+NOTE
+===============================================================================
+
+Flashback (https://github.com/Moulberry/Flashback) and Minecraft/Mojang
+classes are NOT included in this project. Flashback is a separate mod,
+licensed under its own terms by its author. FlashToch only interoperates
+with it at runtime. To build, supply your own copies (see
+flashtoch-addon/lib/README.md).
